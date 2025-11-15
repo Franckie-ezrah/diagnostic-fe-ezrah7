@@ -1,0 +1,868 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Es-tu concerné par la facturation électronique ? | EZRAH7</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --primary: #16a34a;
+      --primary-soft: rgba(22,163,74,0.08);
+      --accent: #0ea5e9;
+      --border-soft: #e5e7eb;
+      --border-strong: #cbd5f5;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 40px rgba(15,23,42,0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e5f7ff 0, #f9fafb 35%, #eef2ff 80%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      padding: 22px 18px 20px;
+    }
+
+    @media (min-width: 640px) {
+      .app {
+        padding: 24px 28px 24px;
+      }
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 0, #bbf7d0, #4ade80, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(34,197,94,0.4);
+    }
+
+    .logo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      color: #030712;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: var(--primary-soft);
+      border: 1px solid rgba(22,163,74,0.35);
+      color: #065f46;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .question-card {
+      background: #f9fafb;
+      border-radius: var(--radius-xl);
+      border: 1px solid #e5e7eb;
+      padding: 16px 14px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .question-card {
+        padding: 18px 18px 16px;
+      }
+    }
+
+    .mascot-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mascot-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #bbf7d0, #4ade80, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(34,197,94,0.35);
+      flex-shrink: 0;
+    }
+
+    .mascot-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .mascot-text strong {
+      color: #065f46;
+    }
+
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #0ea5e9);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .question-title {
+      font-size: 1.12rem;
+      font-weight: 640;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .question-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      padding: 9px 11px;
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease-out;
+    }
+
+    .option-main {
+      font-weight: 540;
+    }
+
+    .option-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .option-icon {
+      font-size: 1.05rem;
+      opacity: 0.6;
+    }
+
+    .option-btn:hover {
+      border-color: var(--border-strong);
+      background: #f3f4ff;
+      box-shadow: 0 8px 18px rgba(148,163,184,0.25);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+      background: #eef2ff;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease-out;
+    }
+
+    .nav-btn:hover {
+      border-color: #cbd5f5;
+      color: #111827;
+      background: #eef2ff;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hint strong {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .result-card {
+      background: #f9fafb;
+      border-radius: var(--radius-xl);
+      border: 1px solid #e5e7eb;
+      padding: 18px 18px 16px;
+    }
+
+    .result-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+
+    .result-pill--ok {
+      background: rgba(22,163,74,0.09);
+      color: #166534;
+      border: 1px solid rgba(22,163,74,0.4);
+    }
+
+    .result-pill--mid {
+      background: rgba(234,179,8,0.08);
+      color: #854d0e;
+      border: 1px solid rgba(234,179,8,0.45);
+    }
+
+    .result-pill--high {
+      background: rgba(239,68,68,0.08);
+      color: #b91c1c;
+      border: 1px solid rgba(239,68,68,0.45);
+    }
+
+    .result-title {
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .result-badge {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .result-body {
+      font-size: 0.9rem;
+      color: #111827;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .result-list {
+      margin: 0 0 10px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #111827;
+    }
+
+    .result-list li {
+      margin-bottom: 4px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .cta-btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease-out;
+      white-space: nowrap;
+    }
+
+    .cta-btn--primary {
+      background: #16a34a;
+      color: white;
+      border-color: rgba(22,163,74,0.9);
+    }
+
+    .cta-btn--primary:hover {
+      background: #22c55e;
+    }
+
+    .cta-btn--ghost {
+      background: #ffffff;
+      color: #111827;
+      border-color: #e5e7eb;
+    }
+
+    .cta-btn--ghost:hover {
+      border-color: #cbd5f5;
+      background: #eef2ff;
+    }
+
+    .foot-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .foot-note strong {
+      color: #111827;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="header-row">
+      <div class="header-left">
+        <div class="logo-wrap">
+          <img src="logo-ezrah7.png" alt="EZRAH7 Logo" onerror="this.style.display='none'">
+        </div>
+        <div class="brand">
+          <div class="brand-title">Es-tu concerné par la facturation électronique&nbsp;?</div>
+          <div class="brand-sub">EZRAH7 · FRANCKIES MARIMOUTOU</div>
+        </div>
+      </div>
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Diagnostic rapide (1 min)</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="question-view" class="question-card" aria-live="polite"></section>
+    <section id="result-view" class="result-card" style="display:none;" aria-live="polite"></section>
+  </main>
+
+  <script>
+    // ------------------------
+    // State
+    // ------------------------
+    const state = {
+      step: 0,
+      answers: {
+        structureType: null,
+        established: null,
+        tvaStatus: null,
+        assoTva: null,
+        clients: null,
+        size: null,
+        tools: null,
+      }
+    };
+
+    const questions = [
+      {
+        id: "structureType",
+        label: "Étape 1",
+        title: "Commençons par ta structure",
+        sub: "Cela permet d’adapter les explications à ta réalité (micro, association, société…).",
+        options: [
+          { value: "micro", label: "Micro-entreprise", sub: "Auto-entrepreneur, activité indépendante." },
+          { value: "indep", label: "Indépendant / libéral", sub: "Entreprise individuelle hors micro, profession libérale." },
+          { value: "company", label: "Société (SARL, SAS…)", sub: "Avec ou sans salariés." },
+          { value: "asso", label: "Association", sub: "Avec ou sans activité économique." },
+          { value: "other", label: "Autre / je ne sais pas", sub: "On garde ça en tête, je t’explique quand même." }
+        ]
+      },
+      {
+        id: "established",
+        label: "Étape 2",
+        title: "Où est établie ta structure et la TVA&nbsp;?",
+        sub: "La réforme vise les structures établies en France et assujetties à la TVA.",
+        options: [
+          { value: "fr_tva", label: "En France et assujettie TVA", sub: "Tu collectes ou es susceptible de collecter la TVA." },
+          { value: "fr_no_tva", label: "En France mais non assujettie TVA", sub: "Pas de TVA dans tes opérations habituelles." },
+          { value: "foreign", label: "Établie à l’étranger", sub: "Sans établissement stable en France." },
+          { value: "dont_know", label: "Je ne sais pas", sub: "Pas grave, je reste prudent dans la conclusion." }
+        ]
+      },
+      {
+        id: "assoTva",
+        label: "Étape 3",
+        title: "Ton association a-t-elle une activité soumise à TVA&nbsp;?",
+        sub: "Billetterie, ventes, prestations facturées, activité lucrative…",
+        onlyIf: (answers) => answers.structureType === "asso",
+        options: [
+          { value: "asso_tva_yes", label: "Oui, au moins une partie", sub: "Certaines activités sont taxées ou pourraient l’être." },
+          { value: "asso_tva_no_but_billing", label: "Non, aucune activité taxable mais nous émettons des factures", sub: "Par exemple pour des locations de salle, des prestations ponctuelles…" },
+          { value: "asso_tva_no_nobilling", label: "Non, aucune activité taxable et nous n’émettons pas de factures", sub: "Dons, subventions, cotisations sans contrepartie économique." },
+          { value: "asso_tva_unknown", label: "Je ne sais pas", sub: "On gardera un scénario prudent dans le résultat." }
+        ]
+      },
+      {
+        id: "clients",
+        label: "Étape 3",
+        altLabel: "Étape 4",
+        title: "À qui factures-tu principalement&nbsp;?",
+        sub: "Cela joue sur l’e-invoicing (B2B) et l’e-reporting (B2C, export).",
+        labelResolver: (answers) => answers.structureType === "asso" ? "Étape 4" : "Étape 3",
+        options: [
+          { value: "b2b_fr", label: "Principalement des pros en France", sub: "Entreprises, indépendants, associations fiscalisées." },
+          { value: "b2c_fr", label: "Principalement des particuliers", sub: "Clients particuliers en France." },
+          { value: "mix", label: "Un mélange de pros et de particuliers", sub: "B2B + B2C en proportions significatives." },
+          { value: "export", label: "Beaucoup de clients à l’étranger", sub: "UE / hors UE, prestations exportées." }
+        ]
+      },
+      {
+        id: "size",
+        label: "Étape 4",
+        altLabel: "Étape 5",
+        title: "Ordre de grandeur de ta structure",
+        sub: "C’est surtout pour adapter le discours au bon niveau.",
+        labelResolver: (answers) => {
+          const offset = answers.structureType === "asso" ? 1 : 0;
+          return offset ? "Étape 5" : "Étape 4";
+        },
+        options: [
+          { value: "micro_tpe", label: "Micro / TPE (0–10 pers.)", sub: "Cas le plus fréquent : structures de proximité." },
+          { value: "pme", label: "PME (10–250 pers.)", sub: "Organisation déjà structurée, plusieurs services." },
+          { value: "ge", label: "Plus de 250 personnes", sub: "Grandes entreprises / groupe." }
+        ]
+      },
+      {
+        id: "tools",
+        label: "Étape 5",
+        altLabel: "Étape 6",
+        title: "Tes outils actuels de facturation",
+        sub: "On ne va pas juger, juste voir d’où tu pars.",
+        labelResolver: (answers) => {
+          const offset = answers.structureType === "asso" ? 1 : 0;
+          return offset ? "Étape 6" : "Étape 5";
+        },
+        options: [
+          { value: "excel_word", label: "Excel / Word / papier", sub: "Tu gères “à la main”, sans vrai logiciel dédié." },
+          { value: "software", label: "Logiciel de facturation", sub: "Outil dédié type facturation / gestion commerciale." },
+          { value: "erp", label: "ERP / logiciel métier", sub: "Outil plus complet, parfois connecté à la compta." },
+          { value: "other", label: "Autre / je ne sais pas", sub: "On adaptera la conclusion." }
+        ]
+      }
+    ];
+
+    // ------------------------
+    // Rendering helpers
+    // ------------------------
+    function renderQuestion() {
+      const container = document.getElementById("question-view");
+      const resultView = document.getElementById("result-view");
+      resultView.style.display = "none";
+      container.style.display = "block";
+
+      const q = questions[state.step];
+
+      // Skip questions with onlyIf when condition not met
+      if (q.onlyIf && !q.onlyIf(state.answers)) {
+        goToNextStep();
+        return;
+      }
+
+      // If association non TVA et sans facturation : on ne pose pas les questions clients/size/tools
+      if (state.answers.structureType === "asso" && state.answers.assoTva === "asso_tva_no_nobilling") {
+        showResult();
+        return;
+      }
+
+      // Progress computation: count only questions that match the flow
+      const visibleQuestions = questions.filter(q => !q.onlyIf || q.onlyIf(state.answers));
+      const currentVisibleIndex = visibleQuestions.findIndex(item => item.id === q.id);
+      const currentStepNumber = currentVisibleIndex + 1;
+      const totalVisibleSteps = visibleQuestions.length;
+      const progressPercent = Math.round((currentStepNumber - 1) / totalVisibleSteps * 100);
+
+      const label = q.labelResolver ? q.labelResolver(state.answers) : q.label;
+
+      const optionsHtml = q.options.map(opt => {
+        return `
+          <button class="option-btn" type="button" data-value="${opt.value}">
+            <div>
+              <div class="option-main">${opt.label}</div>
+              ${opt.sub ? `<div class="option-sub">${opt.sub}</div>` : ""}
+            </div>
+            <div class="option-icon">➜</div>
+          </button>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="mascot-banner">
+          <div class="mascot-avatar">😊</div>
+          <div class="mascot-text">
+            <strong>Ezrah</strong> · ton copilote digital pour y voir clair sans jargon.
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>${label}</span>
+            <span>${currentStepNumber}/${totalVisibleSteps}</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width:${progressPercent}%;"></div>
+          </div>
+        </div>
+        <div class="question-meta">Questions rapides, environ 1 minute.</div>
+        <div class="question-title">${q.title}</div>
+        <div class="question-sub">${q.sub}</div>
+        <div class="options">
+          ${optionsHtml}
+        </div>
+        <div class="nav-row">
+          <div class="nav-left">
+            <button class="nav-btn" type="button" id="back-btn">
+              <span>← Retour</span>
+            </button>
+          </div>
+          <div class="nav-right">
+            <span class="hint"><strong>Astuce</strong> · réponds “je ne sais pas” si tu hésites, je reste prudent.</span>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const value = btn.getAttribute("data-value");
+          state.answers[q.id] = value;
+          goToNextStep(true);
+        });
+      });
+
+      const backBtn = document.getElementById("back-btn");
+      backBtn.addEventListener("click", () => {
+        goToPreviousStep();
+      });
+    }
+
+    function goToNextStep(fromClick = false) {
+      // Cas particulier : association sans activité taxable et sans facturation
+      if (state.answers.structureType === "asso" && state.answers.assoTva === "asso_tva_no_nobilling") {
+        showResult();
+        return;
+      }
+
+      if (state.step < questions.length - 1) {
+        state.step++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function goToPreviousStep() {
+      if (state.step === 0) return;
+      state.step--;
+      renderQuestion();
+    }
+
+    // ------------------------
+    // Result Logic
+    // ------------------------
+    function computeProfile() {
+      const a = state.answers;
+
+      let profile = "mid";
+      let severity = "mid";
+
+      const assujettiTVA = a.established === "fr_tva";
+      const foreign = a.established === "foreign";
+
+      const assoNoBilling = a.structureType === "asso" && a.assoTva === "asso_tva_no_nobilling";
+
+      const hasB2B = a.clients === "b2b_fr" || a.clients === "mix";
+      const onlyB2CExport = a.clients === "b2c_fr" || a.clients === "export";
+      const usesBasicTools = a.tools === "excel_word" || a.tools === "other";
+
+      if (foreign || assoNoBilling) {
+        profile = "low";
+        severity = "low";
+        return { profile, severity };
+      }
+
+      if (!assujettiTVA && a.structureType === "asso" && (a.assoTva === "asso_tva_no_but_billing" || a.assoTva === "asso_tva_unknown")) {
+        profile = "mid_soft";
+        severity = "mid";
+        return { profile, severity };
+      }
+
+      if (assujettiTVA && onlyB2CExport) {
+        profile = "medium_report";
+        severity = "mid";
+        return { profile, severity };
+      }
+
+      if (assujettiTVA && hasB2B) {
+        if (usesBasicTools) {
+          profile = "high";
+          severity = "high";
+        } else {
+          profile = "high_prepared";
+          severity = "mid_high";
+        }
+        return { profile, severity };
+      }
+
+      profile = "mid_soft";
+      severity = "mid";
+      return { profile, severity };
+    }
+
+    function showResult() {
+      const container = document.getElementById("question-view");
+      const resultView = document.getElementById("result-view");
+      container.style.display = "none";
+      resultView.style.display = "block";
+
+      const { profile } = computeProfile();
+      let pillClass = "result-pill--mid";
+      let pillText = "Diagnostic à affiner";
+      let title = "";
+      let badge = "";
+      let body = "";
+      let listItems = [];
+
+      if (profile === "low") {
+        pillClass = "result-pill--ok";
+        pillText = "Impact direct limité";
+        title = "A priori, tu n’es pas au cœur de la réforme…";
+        badge = "…mais tu peux quand même profiter d’une meilleure organisation digitale.";
+        body = "D’après tes réponses, ta structure n’est pas dans le cœur du dispositif de facturation électronique obligatoire (e-invoicing) tel qu’il vise les entreprises assujetties à la TVA établies en France.";
+        listItems = [
+          "Tu peux toutefois être concerné en tant que destinataire de factures électroniques (par tes prestataires, bailleurs, etc.).",
+          "Tu as sûrement d’autres enjeux : reçus fiscaux, suivi des dons, archivage clair de tes documents, partage simple avec le cabinet comptable.",
+          "C’est souvent là que quelques ajustements digitaux font gagner un temps énorme et évitent les pertes de pièces."
+        ];
+      } else if (profile === "mid_soft") {
+        pillClass = "result-pill--mid";
+        pillText = "À clarifier avec un pro";
+        title = "Tu es peut-être concerné, mais il faut affiner ta situation.";
+        badge = "Ton statut TVA ou celui de ton association n’est pas totalement clair, on reste prudent.";
+        body = "Certaines de tes réponses (TVA, nature des activités, type d’association) laissent un doute raisonnable sur le niveau exact d’obligations en matière de facturation électronique.";
+        listItems = [
+          "Si une partie de tes activités est taxable à la TVA, il est probable que tu entres, au moins en partie, dans le périmètre de la réforme.",
+          "Tu auras de toute façon intérêt à clarifier : comment tu factures aujourd’hui, comment tes pièces sont transmises et archivées, comment ton cabinet comptable s’organise.",
+          "Un échange rapide te permettrait d’y voir clair et de savoir si tu dois te préparer à l’e-invoicing, à l’e-reporting ou si tu es plutôt hors champ."
+        ];
+      } else if (profile === "medium_report") {
+        pillClass = "result-pill--mid";
+        pillText = "Réception + e-reporting";
+        title = "Oui, tu entres dans le périmètre de la réforme.";
+        badge = "Ton activité est assujettie à la TVA, avec beaucoup de B2C / export.";
+        body = "Tu es assujetti à la TVA et ton activité est tournée surtout vers les particuliers ou l’international : tu es dans le champ de la réforme, mais avec un profil plutôt orienté e-reporting.";
+        listItems = [
+          "À partir du 1er septembre 2026, tu devras pouvoir recevoir des factures électroniques conformes de tes fournisseurs.",
+          "Selon tes opérations (ventes à des particuliers, export…), tu auras des obligations de transmission de données (e-reporting) vers l’administration.",
+          "L’enjeu pour toi, c’est surtout de sécuriser ton outil de facturation, ton archivage et la qualité des données envoyées à ton expert-comptable."
+        ];
+      } else if (profile === "high_prepared") {
+        pillClass = "result-pill--mid";
+        pillText = "Fortement concerné (déjà outillé)";
+        title = "Tu es clairement concerné… et tu as déjà une base intéressante.";
+        badge = "E-invoicing + e-reporting : ton outil actuel peut être un atout, s’il est bien choisi.";
+        body = "Tu es assujetti à la TVA, tu factures des pros en France et tu disposes déjà d’un logiciel ou d’un ERP : tu es dans le cœur du dispositif de facturation électronique.";
+        listItems = [
+          "Dès le 1er septembre 2026, tu devras pouvoir recevoir des factures électroniques via une plateforme (publique ou privée).",
+          "À partir du 1er septembre 2027 (si tu es micro, TPE ou PME), tu devras également émettre tes factures B2B au format électronique structuré.",
+          "L’enjeu clé pour toi : vérifier la compatibilité réelle de ton logiciel avec la réforme, sécuriser les paramétrages (TVA, flux B2B/B2C, export) et organiser le lien avec ton cabinet comptable."
+        ];
+      } else if (profile === "high") {
+        pillClass = "result-pill--high";
+        pillText = "Fortement concerné (équipement fragile)";
+        title = "Tu es dans le cœur de la réforme… et tu pars encore de très loin.";
+        badge = "C’est le bon moment pour t’équiper, tranquillement mais sérieusement.";
+        body = "Tu es assujetti à la TVA, tu factures des pros en France et tu sembles encore utiliser Excel, Word ou des solutions très artisanales. Tu es clairement dans la cible de la réforme, avec un risque de stress si tu attends la dernière minute.";
+        listItems = [
+          "Tu devras pouvoir recevoir des factures électroniques à partir du 1er septembre 2026.",
+          "Si tu es micro, TPE ou PME, tu devras émettre tes factures électroniques B2B à partir du 1er septembre 2027.",
+          "Le bon réflexe maintenant : sécuriser ta numérotation, choisir un outil adapté, voir comment connecter tout ça à ton cabinet comptable et poser un process simple que tout le monde comprend."
+        ];
+      }
+
+      const htmlList = listItems.map(item => `<li>${item}</li>`).join("");
+
+      resultView.innerHTML = `
+        <div class="mascot-banner">
+          <div class="mascot-avatar">😊</div>
+          <div class="mascot-text">
+            <strong>Ezrah</strong> est là pour t’aider à traduire la réforme en actions concrètes.
+          </div>
+        </div>
+        <div class="result-pill ${pillClass}">
+          <span>${pillText}</span>
+        </div>
+        <h2 class="result-title">${title}</h2>
+        <div class="result-badge">${badge}</div>
+        <div class="result-body">${body}</div>
+        <ul class="result-list">
+          ${htmlList}
+        </ul>
+        <div class="cta-row">
+          <a class="cta-btn cta-btn--primary" href="https://calendly.com/franckies-m" target="_blank" rel="noopener">
+            <span>Prendre un rendez-vous gratuit</span> <span>↗</span>
+          </a>
+          <a class="cta-btn cta-btn--ghost" href="https://ezrah7.fr" target="_blank" rel="noopener">
+            <span>Découvrir EZRAH7</span> <span>🌐</span>
+          </a>
+          <a class="cta-btn cta-btn--ghost" href="https://tally.so/r/aQQ5BZ" target="_blank" rel="noopener">
+            <span>Poser une question (réponse sous 24h)</span> <span>✉️</span>
+          </a>
+        </div>
+        <div class="foot-note">
+          Ce diagnostic est indicatif et ne remplace pas un conseil personnalisé ni l’avis de ton expert-comptable.
+          <br>
+          <strong>Si tu le souhaites, on peut affiner ta situation ensemble en 20 minutes, sans engagement.</strong>
+          <br><br>
+          <button class="nav-btn" type="button" id="restart-btn">↺ Recommencer le diagnostic</button>
+        </div>
+      `;
+
+      document.getElementById("restart-btn").addEventListener("click", () => {
+        state.step = 0;
+        for (const key in state.answers) state.answers[key] = null;
+        renderQuestion();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
